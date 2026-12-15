@@ -1,0 +1,27 @@
+@host = https://localhost:7187
+
+### Авторы
+GET {{host}}/api/authors
+
+### Категории
+GET {{host}}/api/categories
+
+### Завтраки Софьи Мироновой
+GET {{host}}/api/recipes?categoryId=1&authorId=3
+
+### Карточка рецепта
+GET {{host}}/api/recipes/1
+
+### Добавить десерт
+POST {{host}}/api/recipes
+Content-Type: application/json
+
+{
+  "title": "Банановое мороженое",
+  "cookingMinutes": 125,
+  "servings": 2,
+  "ingredients": ["2 спелых банана", "50 мл молока"],
+  "steps": ["Нарежьте бананы и заморозьте на 2 часа.", "Взбейте с молоком в блендере."],
+  "authorId": 1,
+  "categoryId": 5
+}
