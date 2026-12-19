@@ -7,10 +7,10 @@ public class RecipeRequest : IValidatableObject
     [Required, MaxLength(150)]
     public required string Title { get; set; }
 
-    [Range(1, int.MaxValue)]
+    [Range(1, int.MaxValue, ErrorMessage = "Время должно быть больше нуля.")]
     public int CookingMinutes { get; set; }
 
-    [Range(1, int.MaxValue)]
+    [Range(1, int.MaxValue, ErrorMessage = "Укажите хотя бы одну порцию.")]
     public int Servings { get; set; }
 
     [Required, MinLength(1)]

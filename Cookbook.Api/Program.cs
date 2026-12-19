@@ -1,6 +1,7 @@
 using Cookbook.Api.Data;
 using Cookbook.Api.Middleware;
 using Cookbook.Api.Repositories;
+using Cookbook.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,8 +16,11 @@ builder.Services.AddDbContext<CookbookContext>(options => options.UseSqlite(conn
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<DatabaseConflictHandler>();
-builder.Services.AddControllers();
+builder.Services.AddScoped<AuthorService>();
+builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<RecipeService>();
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+    options.InvalidModelStateResponseFactory = ApiExceptionMiddleware.ValidationError);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -28,7 +32,7 @@ using (var scope = app.Services.CreateScope())
     await db.Database.MigrateAsync();
 }
 
-app.UseExceptionHandler();
+app.UseMiddleware<ApiExceptionMiddleware>();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

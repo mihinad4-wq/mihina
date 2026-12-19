@@ -2,8 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Cookbook.Api.Contracts;
 
-public record AuthorRequest([Required, MaxLength(120)] string Name);
-public record CategoryRequest([Required, MaxLength(80)] string Name);
+public record AuthorRequest([Required(ErrorMessage = "Укажите имя автора."), MaxLength(120)] string Name);
+public record CategoryRequest([Required(ErrorMessage = "Укажите название категории."), MaxLength(80)] string Name);
 
 public record AuthorDto(int Id, string Name, int RecipeCount);
 public record CategoryDto(int Id, string Name, int RecipeCount);

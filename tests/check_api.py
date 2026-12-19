@@ -84,7 +84,7 @@ def check():
         assert len(call(path)) == 5
 
 
-def main():
+def main(scenario=None):
     with tempfile.TemporaryDirectory() as tmp:
         db = Path(tmp) / "test.db"
         env = dict(os.environ, ASPNETCORE_ENVIRONMENT="Development",
@@ -107,7 +107,10 @@ def main():
                 time.sleep(0.2)
             else:
                 raise TimeoutError("API не отвечает")
-            check()
+            if scenario is None:
+                check()
+            else:
+                scenario(db)
             connection = sqlite3.connect(db)
             try:
                 assert not connection.execute("PRAGMA foreign_key_check").fetchall()
